@@ -13,7 +13,7 @@ import { useTheme } from '../context/ThemeContext.jsx'
 import CRUDPanel from './CRUDPanel.jsx'
 
 const navItems = [
-  { id: 'overview', label: 'Overview', icon: HiOutlineSquares2x2 },
+  { id: 'overview', label: 'Overview', icon: HiOutlineSquares2X2 },
   { id: 'projects', label: 'Projects', icon: HiOutlineCodeBracket },
   { id: 'skills', label: 'Skills', icon: HiOutlineCog6Tooth },
   { id: 'experience', label: 'Experience', icon: HiOutlineBriefcase },
