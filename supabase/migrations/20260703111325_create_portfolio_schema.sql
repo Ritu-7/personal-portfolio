@@ -283,20 +283,25 @@ CREATE POLICY "admin_select_analytics" ON analytics
 FOR SELECT TO authenticated
 USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
 
--- Allow only the admin to view all content, including unpublished rows
+-- Allow only the admin to view all content, including unpublished rows.
+-- Drop first so this migration can be safely rerun.
 
+DROP POLICY IF EXISTS "admin_select_projects" ON projects;
 CREATE POLICY "admin_select_projects" ON projects
 FOR SELECT TO authenticated
 USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
 
+DROP POLICY IF EXISTS "admin_select_skills" ON skills;
 CREATE POLICY "admin_select_skills" ON skills
 FOR SELECT TO authenticated
 USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
 
+DROP POLICY IF EXISTS "admin_select_experience" ON experience;
 CREATE POLICY "admin_select_experience" ON experience
 FOR SELECT TO authenticated
 USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
 
+DROP POLICY IF EXISTS "admin_select_certifications" ON certifications;
 CREATE POLICY "admin_select_certifications" ON certifications
 FOR SELECT TO authenticated
 USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
