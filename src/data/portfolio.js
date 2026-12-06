@@ -13,7 +13,7 @@ export const profile = {
   email: 'ritikamarotha9@gmail.com',
   phone: '+91 80039 45643',
   resumeUrl: '/Ritika_Marotha_Resume_2026.pdf',
-  image: '/portfolio ritika/rituimage.png',
+  image: '/ritika-profile.jpg',
   socials: {
     github: 'https://github.com/Ritu-7',
     linkedin: 'https://www.linkedin.com/in/ritika-marotha-891b6426a',

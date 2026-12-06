@@ -53,6 +53,10 @@ npm run preview
 
 Navigate to `/#admin` to access the admin dashboard. On first visit, sign up with an email and password (Supabase auth). Once authenticated, you can view dashboard statistics, recent messages, and manage content via the Supabase dashboard.
 
+## Supabase Database Setup
+
+Apply the SQL files in `supabase/migrations/` to the Supabase project used by the deployed site, in filename order. The first migration creates the REST tables used by analytics, certifications, and contact submissions; unapplied migrations cause those REST endpoints to return 404.
+
 ## Project Structure
 ```
 ├── index.html              # Entry HTML with SEO meta + JSON-LD

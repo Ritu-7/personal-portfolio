@@ -203,3 +203,14 @@ CREATE INDEX IF NOT EXISTS idx_contacts_created_at ON contacts (created_at DESC)
 CREATE INDEX IF NOT EXISTS idx_analytics_event_type ON analytics (event_type);
 CREATE INDEX IF NOT EXISTS idx_analytics_created_at ON analytics (created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_projects_sort_order ON projects (sort_order);
+
+-- RLS policies restrict rows; these grants enable the corresponding REST operations.
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT INSERT ON contacts TO anon, authenticated;
+GRANT SELECT, UPDATE, DELETE ON contacts TO authenticated;
+GRANT SELECT ON projects, skills, experience, certifications TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON projects, skills, experience, certifications TO authenticated;
+GRANT INSERT ON analytics TO anon, authenticated;
+GRANT SELECT ON analytics TO authenticated;
+
+NOTIFY pgrst, 'reload schema';

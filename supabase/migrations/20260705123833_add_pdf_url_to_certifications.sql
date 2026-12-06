@@ -31,3 +31,5 @@ WHERE NOT EXISTS (SELECT 1 FROM certifications WHERE pdf_url = '/STU67ebf5261fc4
 INSERT INTO certifications (title, org, date, pdf_url, published, sort_order)
 SELECT 'Tata Crucible Prelims — Level 1', 'Tata Group', 'Unknown', '/Tata_Cruible_Prelims_Level1.pdf', true, 5
 WHERE NOT EXISTS (SELECT 1 FROM certifications WHERE pdf_url = '/Tata_Cruible_Prelims_Level1.pdf');
+
+NOTIFY pgrst, 'reload schema';

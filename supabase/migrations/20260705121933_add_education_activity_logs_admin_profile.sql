@@ -106,10 +106,17 @@ WHERE NOT EXISTS (SELECT 1 FROM education);
 INSERT INTO admin_profile (id, name, email, phone, location, bio, image, socials)
 SELECT true, 'Ritika Marotha', 'ritikamarotha9@gmail.com', '+91 80039 45643', 'Sirsa, Haryana, India',
   'Aspiring Software Engineer building production-grade Gen AI & MERN stack applications.',
-  '/portfolio ritika/rituimage.png',
+  '/ritika-profile.jpg',
   '{"github":"https://github.com/Ritu-7","linkedin":"https://www.linkedin.com/in/ritika-marotha-891b6426a","whatsapp":"https://wa.me/918003945643"}'::jsonb
 WHERE NOT EXISTS (SELECT 1 FROM admin_profile);
 
 -- Indexes
 CREATE INDEX IF NOT EXISTS idx_education_sort_order ON education (sort_order);
 CREATE INDEX IF NOT EXISTS idx_activity_logs_created_at ON activity_logs (created_at DESC);
+
+GRANT SELECT ON education, admin_profile TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON education TO authenticated;
+GRANT INSERT, SELECT ON activity_logs TO authenticated;
+GRANT INSERT, UPDATE ON admin_profile TO authenticated;
+
+NOTIFY pgrst, 'reload schema';
