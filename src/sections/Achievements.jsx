@@ -2,7 +2,6 @@ import { motion } from 'framer-motion'
 import { FaGithub, FaCode, FaGlobe, FaAward } from 'react-icons/fa'
 import { HiOutlineTrophy } from 'react-icons/hi2'
 import Section from '../components/Section.jsx'
-import { Counter } from '../components/Motion.jsx'
 import { achievements } from '../data/portfolio.js'
 
 const profileIcons = {
@@ -49,10 +48,8 @@ export default function Achievements() {
                     </div>
                   </div>
                   <div className="text-right">
-                    <p className="font-display text-2xl font-extrabold gradient-text">
-                      <Counter value={p.solved} suffix="+" />
-                    </p>
-                    <p className="text-xs text-[rgb(var(--text-soft))]">solved</p>
+                    <p className="font-display text-2xl font-extrabold gradient-text">{p.metric}</p>
+                    <p className="text-xs text-[rgb(var(--text-soft))]">{p.metricLabel}</p>
                   </div>
                 </motion.a>
               )

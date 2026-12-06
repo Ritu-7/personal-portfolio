@@ -19,6 +19,7 @@ const PER_PAGE = 6
 
 const statusStyles = {
   Deployed: 'bg-emerald-400/15 text-emerald-400 border-emerald-400/30',
+  Completed: 'bg-sky-400/15 text-sky-400 border-sky-400/30',
   'In Progress': 'bg-amber-400/15 text-amber-400 border-amber-400/30',
 }
 
@@ -48,7 +49,7 @@ function AutoCarousel({ images, alt, autoPlay = true, interval = 2500 }) {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
           transition={{ duration: 0.6 }}
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full bg-slate-950 object-contain"
         />
       </AnimatePresence>
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/10 to-transparent" />
@@ -185,7 +186,7 @@ function GalleryModal({ project, onClose }) {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4 }}
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full bg-slate-950 object-contain"
               />
             </AnimatePresence>
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent" />
@@ -223,7 +224,7 @@ function GalleryModal({ project, onClose }) {
                   i === idx ? 'border-brand-400' : 'border-transparent opacity-60 hover:opacity-100'
                 }`}
               >
-                <img src={g.src} alt={g.label} className="h-full w-full object-cover" />
+                <img src={g.src} alt={g.label} className="h-full w-full bg-slate-950 object-contain" />
               </button>
             ))}
           </div>
@@ -254,14 +255,20 @@ function GalleryModal({ project, onClose }) {
               ))}
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href={project.demo} target="_blank" rel="noreferrer" className="btn-primary">
-                Live Demo <HiOutlineArrowTopRightOnSquare />
-              </a>
-              <a href={project.github} target="_blank" rel="noreferrer" className="btn-ghost">
-                <FaGithub /> Source Code
-              </a>
-            </div>
+            {(project.demo || project.github) && (
+              <div className="mt-8 flex flex-wrap gap-3">
+                {project.demo && (
+                  <a href={project.demo} target="_blank" rel="noreferrer" className="btn-primary">
+                    Live Demo <HiOutlineArrowTopRightOnSquare />
+                  </a>
+                )}
+                {project.github && (
+                  <a href={project.github} target="_blank" rel="noreferrer" className="btn-ghost">
+                    <FaGithub /> Source Code
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </motion.div>
       </motion.div>
@@ -335,7 +342,7 @@ export default function Projects() {
       id="projects"
       eyebrow="Projects"
       title="Things I've built"
-      subtitle="A selection of products, clones, and tools — each with a focus on UX and engineering."
+      subtitle="Selected full-stack products, AI-powered tools, and engineering platforms."
     >
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative max-w-sm flex-1">

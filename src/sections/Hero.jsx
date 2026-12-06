@@ -18,8 +18,8 @@ const item = {
 }
 
 const stats = [
-  { value: 350, suffix: '+', label: 'DSA Problems' },
-  { value: 4, suffix: '', label: 'Projects' },
+  { value: 600, suffix: '+', label: 'DSA Problems' },
+  { value: 3, suffix: '', label: 'Projects' },
   { value: 20, suffix: '+', label: 'Technologies' },
 ]
 

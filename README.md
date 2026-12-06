@@ -18,7 +18,7 @@ A modern, full-stack personal portfolio built with React, Vite, Tailwind CSS, Fr
 2. **About** — career objective, interests, technologies, animated stat counters
 3. **Skills** — categorized cards (Frontend, Backend, Database, AI/ML, Tools) with animated progress bars
 4. **Experience** — interactive alternating timeline with achievements and tags
-5. **Projects** — searchable, filterable cards with detailed modal, tech badges, GitHub & demo links
+5. **Projects** — searchable, filterable cards with screenshot galleries, case-study details, and tech badges
 6. **Certifications** — certificate cards with organization, date, credential ID, verify link
 7. **Achievements** — coding profiles (LeetCode, GFG, GitHub, HackerRank) and awards
 8. **Contact** — validated form wired to Supabase, contact info, social links
@@ -60,7 +60,7 @@ Navigate to `/#admin` to access the admin dashboard. On first visit, sign up wit
 │   ├── favicon.svg
 │   ├── robots.txt
 │   ├── sitemap.xml
-│   └── resume.txt          # Replace with actual resume PDF
+│   └── Ritika_Marotha_Resume_2026.pdf  # Downloadable resume
 ├── src/
 │   ├── main.jsx
 │   ├── App.jsx             # Hash-based routing (portfolio / #admin)

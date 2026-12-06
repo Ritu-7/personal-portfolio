@@ -5,10 +5,10 @@ import { Counter } from '../components/Motion.jsx'
 import { about, profile } from '../data/portfolio.js'
 
 const stats = [
-  { label: 'Years Coding', value: 3, suffix: '+' },
-  { label: 'Projects Built', value: 15, suffix: '+' },
-  { label: 'Technologies', value: 20, suffix: '+' },
-  { label: 'Open Source PRs', value: 8, suffix: '+' },
+  { label: 'DSA Problems', value: 600, suffix: '+' },
+  { label: 'Projects', value: 3, suffix: '' },
+  { label: 'Internships', value: 3, suffix: '' },
+  { label: 'CGPA', value: 8, suffix: '.16/10' },
 ]
 
 export default function About() {
@@ -44,7 +44,7 @@ export default function About() {
               <HiOutlineBriefcase className="text-xl text-brand-400" />
               <div>
                 <p className="text-xs text-[rgb(var(--text-soft))]">Role</p>
-                <p className="text-sm font-medium">Full Stack Developer</p>
+                <p className="text-sm font-medium">Full-Stack Developer</p>
               </div>
             </div>
           </div>

@@ -1,5 +1,3 @@
-# Ritika Marotha — Resume Placeholder
+# Ritika Marotha — Resume
 
-This is a placeholder for the resume PDF. Replace `/public/resume.pdf` with the actual resume file.
-
-The download button in the Hero section and the admin dashboard both reference this path.
+The current downloadable resume is `/Ritika_Marotha_Resume_2026.pdf`.
