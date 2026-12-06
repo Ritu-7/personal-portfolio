@@ -283,4 +283,22 @@ CREATE POLICY "admin_select_analytics" ON analytics
 FOR SELECT TO authenticated
 USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
 
+-- Allow only the admin to view all content, including unpublished rows
+
+CREATE POLICY "admin_select_projects" ON projects
+FOR SELECT TO authenticated
+USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
+
+CREATE POLICY "admin_select_skills" ON skills
+FOR SELECT TO authenticated
+USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
+
+CREATE POLICY "admin_select_experience" ON experience
+FOR SELECT TO authenticated
+USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
+
+CREATE POLICY "admin_select_certifications" ON certifications
+FOR SELECT TO authenticated
+USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
+
 NOTIFY pgrst, 'reload schema';
