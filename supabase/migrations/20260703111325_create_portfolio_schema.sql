@@ -213,4 +213,74 @@ GRANT INSERT, UPDATE, DELETE ON projects, skills, experience, certifications TO 
 GRANT INSERT ON analytics TO anon, authenticated;
 GRANT SELECT ON analytics TO authenticated;
 
+-- Secure admin access: only the specified UID can manage data
+
+-- Contacts
+DROP POLICY IF EXISTS "admin_select_contacts" ON contacts;
+CREATE POLICY "admin_select_contacts" ON contacts
+FOR SELECT TO authenticated
+USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
+
+DROP POLICY IF EXISTS "admin_update_contacts" ON contacts;
+CREATE POLICY "admin_update_contacts" ON contacts
+FOR UPDATE TO authenticated
+USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid)
+WITH CHECK (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
+
+DROP POLICY IF EXISTS "admin_delete_contacts" ON contacts;
+CREATE POLICY "admin_delete_contacts" ON contacts
+FOR DELETE TO authenticated
+USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
+
+-- Projects, Skills, Experience and Certifications
+DO $$
+DECLARE
+  tbl text;
+  action text;
+BEGIN
+  FOREACH tbl IN ARRAY ARRAY[
+    'projects', 'skills', 'experience', 'certifications'
+  ]
+  LOOP
+    FOREACH action IN ARRAY ARRAY['insert', 'update', 'delete']
+    LOOP
+      EXECUTE format(
+        'DROP POLICY IF EXISTS %I ON %I',
+        'admin_' || action || '_' || tbl, tbl
+      );
+
+      IF action = 'insert' THEN
+        EXECUTE format(
+          'CREATE POLICY %I ON %I FOR INSERT TO authenticated
+           WITH CHECK (auth.uid() = %L::uuid)',
+          'admin_insert_' || tbl, tbl,
+          '29673d60-d536-4fe7-a480-3f7710bd2dc3'
+        );
+      ELSIF action = 'update' THEN
+        EXECUTE format(
+          'CREATE POLICY %I ON %I FOR UPDATE TO authenticated
+           USING (auth.uid() = %L::uuid)
+           WITH CHECK (auth.uid() = %L::uuid)',
+          'admin_update_' || tbl, tbl,
+          '29673d60-d536-4fe7-a480-3f7710bd2dc3',
+          '29673d60-d536-4fe7-a480-3f7710bd2dc3'
+        );
+      ELSE
+        EXECUTE format(
+          'CREATE POLICY %I ON %I FOR DELETE TO authenticated
+           USING (auth.uid() = %L::uuid)',
+          'admin_delete_' || tbl, tbl,
+          '29673d60-d536-4fe7-a480-3f7710bd2dc3'
+        );
+      END IF;
+    END LOOP;
+  END LOOP;
+END $$;
+
+-- Analytics
+DROP POLICY IF EXISTS "admin_select_analytics" ON analytics;
+CREATE POLICY "admin_select_analytics" ON analytics
+FOR SELECT TO authenticated
+USING (auth.uid() = '29673d60-d536-4fe7-a480-3f7710bd2dc3'::uuid);
+
 NOTIFY pgrst, 'reload schema';
